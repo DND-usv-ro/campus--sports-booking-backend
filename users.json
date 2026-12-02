@@ -46,5 +46,13 @@
     "parola": "Student330205",
     "rol": "Student",
     "rezervariSaptamana": 0
+  },
+  {
+    "userId": 7,
+    "nume": "Noris",
+    "email": "noris.pirlea@student.usv.ro",
+    "parola": "D0ar!u2004",
+    "rol": "Student",
+    "rezervariSaptamana": 0
   }
 ]

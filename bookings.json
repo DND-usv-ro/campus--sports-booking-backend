@@ -94,5 +94,17 @@
     "data": "2026-11-23",
     "intervalOrar": "09:30 - 10:30",
     "status": "Activa"
+  },
+  {
+    "bookingId": 9,
+    "userId": 7,
+    "numeUtilizator": "Noris",
+    "emailUtilizator": "noris.pirlea@student.usv.ro",
+    "facilityId": 3,
+    "numeFacilitate": "Fotbal",
+    "locatie": "Teren principal exterior",
+    "data": "2026-11-30",
+    "intervalOrar": "09:30 - 10:30",
+    "status": "Activa"
   }
 ]
