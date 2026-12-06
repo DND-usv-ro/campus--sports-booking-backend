@@ -124,7 +124,7 @@ app.patch('/api/bookings/:id/cancel', async (req, res) => {
 });
 
 
-// POST: Creare rezervare nouă (Student / Profesor)
+// POST: Creare rezervare new
 app.post('/api/bookings', async (req, res) => {
   try {
     const {
@@ -212,6 +212,93 @@ app.post('/api/bookings', async (req, res) => {
     res.status(500).json({ error: 'Eroare la salvarea rezervării.' });
   }
 });
+
+// POST: Add interval de mentenanta (blocheaza slotul și anulează rezervarile suprapuse)
+app.post('/api/maintenance', async (req, res) => {
+  try {
+    const {
+      facilityId,
+      numeFacilitate,
+      locatie,
+      data,
+      intervalOrar,
+      motiv,
+      notite,
+    } = req.body;
+
+    if (!facilityId || !numeFacilitate || !data || !intervalOrar || !motiv) {
+      return res.status(400).json({ error: 'Completează toate câmpurile obligatorii.' });
+    }
+
+    const bookings = await readJsonFile(BOOKINGS_FILE);
+
+    // 1. Verif daca exista deja mentenanta
+    const alreadyMaintenance = bookings.some(
+      (b) =>
+        b.numeFacilitate === numeFacilitate &&
+        b.data === data &&
+        b.intervalOrar === intervalOrar &&
+        b.status === 'Activa' &&
+        b.tip === 'Mentenanta'
+    );
+
+    if (alreadyMaintenance) {
+      return res.status(409).json({
+        error: 'Există deja o mentenanță programată pe acest interval.',
+      });
+    }
+
+    // 2. Anulam automat rezervarile 
+    let cancelledCount = 0;
+    const updatedBookings = bookings.map((b) => {
+      if (
+        b.numeFacilitate === numeFacilitate &&
+        b.data === data &&
+        b.intervalOrar === intervalOrar &&
+        b.status === 'Activa' &&
+        b.tip !== 'Mentenanta'
+      ) {
+        cancelledCount++;
+        return { ...b, status: 'Anulata' };
+      }
+      return b;
+    });
+
+    // 3. Adaugam intrarea de mentenanta
+    const titluMentenanta = notite?.trim()
+      ? `Mentenanță - ${motiv} (${notite.trim()})`
+      : `Mentenanță - ${motiv}`;
+
+    const newMaintenance = {
+      bookingId:
+        updatedBookings.length > 0
+          ? Math.max(...updatedBookings.map((b) => b.bookingId)) + 1
+          : 1,
+      userId: 0,
+      numeUtilizator: titluMentenanta,
+      emailUtilizator: 'admin@campus.ro',
+      facilityId,
+      numeFacilitate,
+      locatie,
+      data,
+      intervalOrar,
+      status: 'Activa',
+      tip: 'Mentenanta',
+    };
+
+    updatedBookings.push(newMaintenance);
+    await writeJsonFile(BOOKINGS_FILE, updatedBookings);
+
+    res.status(201).json({
+      message: 'Intervalul de mentenanță a fost blocat cu succes!',
+      maintenance: newMaintenance,
+      cancelledCount,
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Eroare la salvarea mentenanței.' });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Backend-ul rulează pe http://localhost:${PORT}`);
 });
