@@ -131,5 +131,55 @@
     "intervalOrar": "14:00 - 15:00",
     "status": "Activa",
     "tip": "Mentenanta"
+  },
+  {
+    "bookingId": 12,
+    "userId": 0,
+    "numeUtilizator": "Mentenanță - Reparații (Verificare nocturna teren - test automat Cypress)",
+    "emailUtilizator": "admin@campus.ro",
+    "facilityId": 3,
+    "numeFacilitate": "Fotbal",
+    "locatie": "Teren principal",
+    "data": "2026-12-10",
+    "intervalOrar": "17:00 - 18:00",
+    "status": "Anulata",
+    "tip": "Mentenanta"
+  },
+  {
+    "bookingId": 13,
+    "userId": 0,
+    "numeUtilizator": "Mentenanță - Reparații (Verificare nocturna teren - test automat Cypress)",
+    "emailUtilizator": "admin@campus.ro",
+    "facilityId": 3,
+    "numeFacilitate": "Fotbal",
+    "locatie": "Teren principal",
+    "data": "2026-12-10",
+    "intervalOrar": "17:00 - 18:00",
+    "status": "Anulata",
+    "tip": "Mentenanta"
+  },
+  {
+    "bookingId": 14,
+    "userId": 5,
+    "numeUtilizator": "Bolohan Denisa",
+    "emailUtilizator": "denisa.bolohan@student.usv.ro",
+    "facilityId": 3,
+    "numeFacilitate": "Fotbal",
+    "locatie": "Teren principal",
+    "data": "2026-11-25",
+    "intervalOrar": "11:00 - 12:00",
+    "status": "Activa"
+  },
+  {
+    "bookingId": 15,
+    "userId": 5,
+    "numeUtilizator": "Bolohan Denisa",
+    "emailUtilizator": "denisa.bolohan@student.usv.ro",
+    "facilityId": 1,
+    "numeFacilitate": "Bazin",
+    "locatie": "Complex sportiv • Corp A",
+    "data": "2026-12-10",
+    "intervalOrar": "11:00 - 12:00",
+    "status": "Activa"
   }
 ]
